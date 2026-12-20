@@ -44,23 +44,89 @@ Links, the active page in the docs sidebar and the "Read more" buttons use Tailw
 
 ## Fonts
 
-The theme uses [Inter](https://rsms.me/inter/), served from your own site (`static/fonts/`) so no visitor data goes to a font service. If Inter is missing, the browser falls back to the system font.
+Lowkey does not bundle font binaries in the theme repository. Instead, it automatically loads any font stylesheets and binaries mounted into `assets/fonts/` via Hugo's virtual filesystem (`[module.mounts]` or `[module.imports]`), and lets you switch font families from `params.toml` without copying `tailwind.css`.
 
-To use another font, add its files to your site's `static/fonts/` folder, declare it in your copy of `tailwind.css`, and set it on the page:
+### Default setup (self-hosted Inter via Hugo module mounts)
 
-```css
-@layer base {
-  @font-face {
-    font-family: 'Literata';
-    font-display: swap;
-    src: url('../fonts/literata.woff2') format('woff2');
-  }
+The example site installs `@fontsource-variable/inter` in `package.json` and mounts it into `assets/fonts/inter` in `config/_default/hugo.toml`:
 
-  html {
-    font-family: 'Literata', serif;
-  }
-}
+```toml
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "node_modules/@fontsource-variable/inter"
+    target = "assets/fonts/inter"
+    files = ["index.css", "files/*-wght-normal.woff2"]
 ```
+
+Hugo publishes the `.woff2` files and minifies/fingerprints the stylesheet automatically, so visitors never connect to a third-party font service. Because local `[[module.mounts]]` are built into Hugo, this does not require Go.
+
+### Switching to any Google Font (self-hosted, recommended)
+
+Every Google Font is published on npm by [Fontsource](https://fontsource.org/). To switch to another font (for example, Plus Jakarta Sans and JetBrains Mono):
+
+1. Install the font package in your site root:
+
+   ```bash
+   npm install @fontsource-variable/plus-jakarta-sans @fontsource-variable/jetbrains-mono
+   ```
+
+2. Mount each package into `assets/fonts/` in `config/_default/hugo.toml` (keep the default `assets` mount):
+
+   ```toml
+   [module]
+     [[module.mounts]]
+       source = "assets"
+       target = "assets"
+     [[module.mounts]]
+       source = "node_modules/@fontsource-variable/plus-jakarta-sans"
+       target = "assets/fonts/plus-jakarta-sans"
+       files = ["index.css", "files/*.woff2"]
+     [[module.mounts]]
+       source = "node_modules/@fontsource-variable/jetbrains-mono"
+       target = "assets/fonts/jetbrains-mono"
+       files = ["index.css", "files/*.woff2"]
+   ```
+
+3. Select the font families in `config/_default/params.toml`:
+
+   ```toml
+   [fonts]
+     sans = "Plus Jakarta Sans Variable"
+     mono = "JetBrains Mono Variable"
+   ```
+
+Variable packages from `@fontsource-variable/*` register the family name with `Variable` (for example `"Plus Jakarta Sans Variable"`). Static packages from `@fontsource/*` use the plain name (for example `"Plus Jakarta Sans"`).
+
+### Using Google Fonts directly (CDN)
+
+If you prefer not to install npm font packages, add the Google Fonts CSS2 family specs and names directly in `config/_default/params.toml` (and remove any unused font mounts from `hugo.toml`):
+
+```toml
+[fonts]
+  sans = "Plus Jakarta Sans"
+  heading = "Fraunces"
+  mono = "JetBrains Mono"
+  google = [
+    "Plus Jakarta Sans:wght@400..700",
+    "Fraunces:wght@600;700",
+    "JetBrains Mono:wght@400;500",
+  ]
+```
+
+Lowkey adds the `preconnect` hints and Google Fonts stylesheet to `<head>` automatically. Note that loading from `fonts.googleapis.com` sends visitor requests to Google's servers; use the self-hosted mount option above if you want zero third-party requests.
+
+### Using a remote Hugo font module or local files
+
+Because Lowkey reads any CSS and font files under `assets/fonts/`, you can also:
+
+- **Import a remote Hugo Module** (requires [Go](https://go.dev/dl/) and `hugo mod init`): mount a font repository into `assets/fonts/<name>` via `[[module.imports]]` in `hugo.toml`.
+- **Drop local files** into your site's `assets/fonts/<name>/` (a `.css` file with `@font-face` rules and its `.woff2` files), then set `sans`, `heading`, or `mono` in `params.toml`.
+- **Use system fonts only:** remove the font mounts from `hugo.toml` and the `[fonts]` block from `params.toml`. The browser falls back cleanly to the native system font stack.
+
+For serif or custom fallback stacks, pass a comma-separated CSS value (for example `sans = "'Literata', Georgia, serif"`).
 
 ## Page width
 

@@ -1,0 +1,52 @@
+{{/* Publish self-hosted font binaries mounted into assets/fonts/ (via Hugo module mounts/imports or local assets/fonts/). */}}
+{{- range resources.Match "fonts/**.{woff2,woff,ttf,otf}" -}}
+  {{- .Publish -}}
+{{- end -}}
+
+{{/* Load self-hosted font stylesheets from assets/fonts/. */}}
+{{- range resources.Match "fonts/**.css" -}}
+  {{- $fontCSS := . -}}
+  {{- if hugo.IsDevelopment -}}
+    <link rel="stylesheet" href="{{ $fontCSS.RelPermalink }}" />
+  {{- else -}}
+    {{- $fontCSS = $fontCSS | minify | fingerprint -}}
+    <link rel="stylesheet" href="{{ $fontCSS.RelPermalink }}" integrity="{{ $fontCSS.Data.Integrity }}" />
+  {{- end -}}
+{{- end -}}
+
+{{/* Optional Google Fonts CDN + CSS font custom properties from [fonts] in params.toml. */}}
+{{- with site.Params.fonts -}}
+  {{- $fonts := . -}}
+  {{- with $fonts.google -}}
+    {{- $specs := cond (reflect.IsSlice .) . (slice .) -}}
+    {{- $families := slice -}}
+    {{- range $specs -}}
+      {{- $spec := strings.TrimSpace . -}}
+      {{- if $spec -}}
+        {{- $families = $families | append (printf "family=%s" (replace $spec " " "+")) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $families -}}
+      {{- $display := $fonts.display | default "swap" -}}
+      {{- $href := printf "https://fonts.googleapis.com/css2?%s&display=%s" (delimit $families "&") $display -}}
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link rel="stylesheet" href="{{ $href }}" />
+    {{- end -}}
+  {{- end -}}
+
+  {{- $vars := slice -}}
+  {{- range slice (slice "sans" $fonts.sans) (slice "heading" $fonts.heading) (slice "mono" $fonts.mono) -}}
+    {{- $key := index . 0 -}}
+    {{- $val := strings.TrimSpace (index . 1 | default "") -}}
+    {{- if $val -}}
+      {{- if not (or (strings.Contains $val ",") (strings.Contains $val "\"") (strings.Contains $val "'")) -}}
+        {{- $val = printf "%q" $val -}}
+      {{- end -}}
+      {{- $vars = $vars | append (printf "--font-%s: %s;" $key $val) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $vars -}}
+    {{- printf "<style>:root { %s }</style>" (delimit $vars " ") | safeHTML -}}
+  {{- end -}}
+{{- end -}}

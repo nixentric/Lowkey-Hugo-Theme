@@ -58,6 +58,12 @@ description = "Notes on robots, research and the tools I use."
 avatar = "img/profile-picture.jpg"
 favicon = "icons/favicon.ico"
 
+[fonts]
+  sans = "Inter Variable"
+  # heading = "Fraunces"
+  # mono = "JetBrains Mono"
+  # google = ["Plus Jakarta Sans:wght@400..700"]
+
 [giscus]
   enable = false
 ```
@@ -70,6 +76,11 @@ favicon = "icons/favicon.ico"
 | `description` | none                      | Meta description of the home page, shown by search engines under your site name. |
 | `avatar`      | `img/profile-picture.jpg` | Picture in the header. The path is relative to the `assets/` folder. The image is cropped to a square and shown as a circle. |
 | `favicon`     | `icons/favicon.ico`       | Browser tab icon. The path is relative to the `assets/` folder. |
+| `fonts.sans`  | `"Inter Variable"`        | Body font family (or full CSS font stack). Falls back to `"Inter"` and the system sans-serif stack when unset. See [Fonts]({{< relref "/docs/customization/styling#fonts" >}}). |
+| `fonts.heading` | inherits `fonts.sans`   | Optional separate font family for headings (`h1`–`h6`). |
+| `fonts.mono`  | system monospace          | Optional font family for inline code and code blocks. |
+| `fonts.google` | none                     | Optional list of Google Fonts CSS2 family specs (for example `["Plus Jakarta Sans:wght@400..700"]`) to load from Google's CDN. |
+| `fonts.display` | `"swap"`                | `display` query parameter passed to Google Fonts when `fonts.google` is set. |
 | `giscus`      | disabled                  | Comment settings. See [Comments]({{< relref "/docs/features/comments" >}}). |
 
 ### Using your own avatar and favicon

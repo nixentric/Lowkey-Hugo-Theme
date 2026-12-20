@@ -7,6 +7,17 @@ title = 'Lowkey Hugo'
 enableRobotsTXT = true
 summaryLength = 15
 
+# Mount self-hosted fonts into assets/fonts/ so the theme loads them automatically.
+# Swap or add any @fontsource/* package, or import a remote font Hugo Module via [[module.imports]].
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "node_modules/@fontsource-variable/inter"
+    target = "assets/fonts/inter"
+    files = ["index.css", "files/*-wght-normal.woff2"]
+
 [pagination]
   pagerSize = 5
 

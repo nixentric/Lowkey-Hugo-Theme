@@ -8,6 +8,16 @@ homePagination = false
 # List marker style for subtitle headings (###) in the table of contents, e.g. "lower-alpha", "decimal", "lower-roman", "disc".
 tocSubtitleStyle = "lower-alpha"
 
+# Fonts
+# Self-hosted fonts mounted into assets/fonts/ in hugo.toml are loaded automatically.
+# Set sans, heading, or mono to switch typefaces without editing tailwind.css.
+[fonts]
+  sans = "Inter Variable"
+  # heading = "Fraunces"
+  # mono = "JetBrains Mono"
+  # Optional: load fonts directly from Google Fonts (sends requests to Google's CDN).
+  # google = ["Plus Jakarta Sans:wght@400..700"]
+
 # Meta Config
 description = "Hello"
 

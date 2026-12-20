@@ -32,6 +32,7 @@ Copy only the files you want to change, so the rest keeps getting updates.
 | ------------------------------------- | -------------- |
 | The page frame around everything      | `_default/baseof.html` |
 | Tags inside `<head>`                  | `partials/head/meta.html` |
+| Fonts and CSS font variables          | `partials/head/fonts.html` |
 | The avatar in the header              | `partials/header/avatar.html` |
 | The site title in the header          | `partials/header/title.html` |
 | The main menu                         | `partials/header/nav.html` |
