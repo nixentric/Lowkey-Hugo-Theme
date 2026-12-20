@@ -235,15 +235,19 @@
     @apply bg-gray-100 dark:bg-gray-900 text-gray-700 dark:text-gray-300 p-4 border dark:border-gray-800 rounded-lg;
   }
 
-  #content .table-of-contents #TableOfContents ul {
+  #content .table-of-contents #TableOfContents :is(ul, ol) {
     @apply list-decimal list-inside ml-4;
   }
 
-  #content .table-of-contents #TableOfContents ul li {
+  #content .table-of-contents #TableOfContents :is(ul, ol) :is(ul, ol) {
+    list-style-type: var(--toc-subtitle-style, lower-alpha);
+  }
+
+  #content .table-of-contents #TableOfContents :is(ul, ol) li {
     @apply my-2 text-base;
   }
 
-  #content .table-of-contents #TableOfContents ul li a {
+  #content .table-of-contents #TableOfContents :is(ul, ol) li a {
     @apply font-normal no-underline text-gray-700 dark:text-gray-300 hover:underline hover:text-emerald-600 dark:hover:text-emerald-200;
   }
 
