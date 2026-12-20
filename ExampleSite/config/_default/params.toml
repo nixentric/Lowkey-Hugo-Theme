@@ -4,6 +4,10 @@ isSinglePage = false
 # true: the home page is the whole blog with its own pages. false: older posts continue on /posts/.
 homePagination = false
 
+# Table of Contents
+# List marker style for subtitle headings (###) in the table of contents, e.g. "lower-alpha", "decimal", "lower-roman", "disc".
+tocSubtitleStyle = "lower-alpha"
+
 # Meta Config
 description = "Hello"
 

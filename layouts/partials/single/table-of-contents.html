@@ -1,5 +1,6 @@
 {{ if and .TableOfContents .Params.tableOfContents }}
-  <aside class="table-of-contents">
+  {{- $subtitleStyle := .Param "tocSubtitleStyle" -}}
+  <aside class="table-of-contents"{{ with $subtitleStyle }}{{ if findRE `^[a-z-]+$` (string .) }} style="{{ printf "--toc-subtitle-style: %s;" . | safeCSS }}"{{ end }}{{ end }}>
     <h2 class="title-small">{{ i18n "summary" }}</h2>
     {{ .TableOfContents }}
   </aside>

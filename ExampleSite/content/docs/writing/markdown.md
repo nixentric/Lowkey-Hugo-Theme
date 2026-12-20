@@ -132,6 +132,8 @@ tableOfContents: true
 ---
 ```
 
+Main headings (`##`) are numbered (`1. 2. 3.`) and subtitles (`###`) use letters (`a. b. c.`) by default. To change the subtitle marker style site-wide or on a single page, set `tocSubtitleStyle` in `params.toml` or front matter to any CSS `list-style-type` value (for example, `decimal`, `lower-roman`, `disc`, or `none`).
+
 ## Raw HTML
 
 For safety, Hugo leaves raw HTML out of Markdown files by default. Use a [shortcode]({{< relref "shortcodes" >}}) instead, or allow HTML in `hugo.toml` if you trust everyone who writes content:
