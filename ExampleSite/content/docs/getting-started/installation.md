@@ -70,13 +70,23 @@ my-blog/
 └── package.json       # Tailwind CSS and PostCSS
 ```
 
-## Install the CSS tools
+## Install the CSS tools and fonts
 
 ```bash
 npm install
 ```
 
-This installs Tailwind CSS, PostCSS and Autoprefixer into `node_modules/`. Hugo calls them every time it builds your styles.
+This installs Tailwind CSS, PostCSS, Autoprefixer, and the default Inter font package (`@fontsource-variable/inter`) into `node_modules/`. Hugo uses PostCSS to build your styles and mounts the font package via `[module.mounts]` in `hugo.toml`.
+
+### Using Hugo Modules (optional)
+
+Lowkey is also a Hugo Module (`github.com/nixentric/Lowkey-Hugo-Theme/v2`). If you have [Go](https://go.dev/dl/) installed and prefer Hugo Modules over a Git submodule, initialize your site with `hugo mod init` and import the theme in `config/_default/hugo.toml` instead of setting `theme = 'lowkey'`:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/nixentric/Lowkey-Hugo-Theme/v2"
+```
 
 ## Start the development server
 

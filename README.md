@@ -11,7 +11,7 @@
 
 ## Features
 
-- Clean, readable single-column layout with the Inter typeface
+- Clean, readable single-column layout with configurable typography (self-hosted Inter via Hugo module mounts by default, or any Google Font in `params.toml`)
 - True black (OLED) dark mode that follows the system setting, with a toggle and no flash on load
 - Friendly dates: "3 days ago" for new posts, a localized date such as "August 3, 2026" for older ones
 - Documentation pages with a sidebar generated from your folders
@@ -83,4 +83,4 @@ Recent Hugo versions ignore `paginate` without a warning, so lists fall back to 
 
 ## License
 
-[MIT](LICENSE). The Inter font is © The Inter Project Authors and licensed under the [SIL Open Font License 1.1](static/fonts/Inter-LICENSE.txt).
+[MIT](LICENSE). The example site loads the Inter font via [`@fontsource-variable/inter`](https://fontsource.org/fonts/inter), licensed under the SIL Open Font License 1.1.
