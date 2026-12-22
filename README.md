@@ -46,7 +46,19 @@ npm install
 hugo server
 ```
 
-Open http://localhost:1313. If you use SSH with GitHub, `git@github.com:nixentric/Lowkey-Hugo-Theme.git` works as the submodule URL too.
+Open http://localhost:1313. If you use SSH with GitHub, `git@github.com:nixentric/Lowkey-Hugo-Theme.git` works as the submodule URL too. The folder name and `theme = 'lowkey'` in `config/_default/hugo.toml` must match.
+
+The theme styles itself with Tailwind CSS v4, which Hugo runs through its built-in `css.TailwindCSS`. The example site you copied already has everything it needs; if you set up your own config instead, add these:
+
+- In `package.json`: `"tailwindcss": "^4.3.5"` and `"@tailwindcss/cli": "^4.3.5"`, then run `npm install`.
+- In `hugo.toml`: the `hugo_stats.json` mount, the `[build]` block and the `[security.exec]` block from `ExampleSite/config/_default/hugo.toml`.
+
+Installed the theme as `themes/enchanted-lowkey` from an older guide? That keeps working with `theme = 'enchanted-lowkey'`. To use the new name (optional), run this from your site folder and then set `theme = 'lowkey'`:
+
+```bash
+git mv themes/enchanted-lowkey themes/lowkey   # git submodule
+mv themes/enchanted-lowkey themes/lowkey       # plain clone or download
+```
 
 The [installation guide](https://lowkey.nixentric.com/docs/getting-started/installation/) explains each step and how to fix common errors. Everything else, from configuration to dark mode, comments and custom templates, is in the [documentation](https://lowkey.nixentric.com/docs/).
 
@@ -56,24 +68,10 @@ The [installation guide](https://lowkey.nixentric.com/docs/getting-started/insta
 git submodule update --remote --merge
 ```
 
-### Upgrading from an older version
-
-The theme now requires Hugo v0.158.0 or newer. Rename these settings in your site's config:
-
-| Old setting                        | New setting                             |
-| ---------------------------------- | --------------------------------------- |
-| `languageCode = 'en-US'`           | `locale = 'en-US'`                      |
-| `paginate = 5`                     | `[pagination]` → `pagerSize = 5`        |
-| `disqusShortname` in `params.toml` | `[services.disqus]` → `shortname = '…'` |
-
-Older guides installed the theme in `themes/enchanted-lowkey`. That folder keeps working as long as your config says `theme = 'enchanted-lowkey'`; the setting must match the folder name, so keep it if you copy the new example config.
-
-Recent Hugo versions ignore `paginate` without a warning, so lists fall back to 10 posts per page until it is renamed. The `type: taxonomies` and `layout: "home"` lines in `content/categories/_index.md` and `content/tags/_index.md` are no longer needed.
-
 ## Technology
 
 - [Hugo](https://gohugo.io/)
-- [Tailwind CSS](https://tailwindcss.com/) v3 with PostCSS, through Hugo Pipes
+- [Tailwind CSS](https://tailwindcss.com/) v4, through Hugo's built-in `css.TailwindCSS`
 
 ## Contributors
 
