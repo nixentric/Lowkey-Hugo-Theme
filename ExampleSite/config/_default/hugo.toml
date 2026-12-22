@@ -13,10 +13,27 @@ summaryLength = 15
   [[module.mounts]]
     source = "assets"
     target = "assets"
+  # Tailwind CSS reads the classes your pages use from this file (see [build] below).
+  [[module.mounts]]
+    disableWatch = true
+    source = "hugo_stats.json"
+    target = "assets/notwatching/hugo_stats.json"
   [[module.mounts]]
     source = "node_modules/@fontsource-variable/inter"
     target = "assets/fonts/inter"
     files = ["index.css", "files/*-wght-normal.woff2"]
+
+# Records the classes used on every page, so Tailwind CSS only builds those.
+[build]
+  [build.buildStats]
+    enable = true
+  [[build.cachebusters]]
+    source = 'assets/notwatching/hugo_stats\.json'
+    target = 'css'
+
+# Lets Hugo run the Tailwind CSS CLI (the other entries are Hugo's defaults).
+[security.exec]
+  allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
 
 [pagination]
   pagerSize = 5

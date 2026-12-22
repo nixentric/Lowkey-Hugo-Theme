@@ -10,7 +10,7 @@ tableOfContents: true
 | Tool          | Version           | Why it is needed                                |
 | ------------- | ----------------- | ----------------------------------------------- |
 | Hugo          | v0.158.0 or newer | Builds the site                                 |
-| Node.js + npm | Current LTS       | Runs Tailwind CSS through PostCSS               |
+| Node.js + npm | Current LTS       | Runs the Tailwind CSS CLI                       |
 | Git           | Any recent version | Adds the theme to your site as a submodule     |
 
 Check what you have installed:
@@ -67,7 +67,7 @@ my-blog/
 │   ├── docs/          # these docs
 │   ├── categories/
 │   └── tags/
-└── package.json       # Tailwind CSS and PostCSS
+└── package.json       # Tailwind CSS and the default font
 ```
 
 ## Install the CSS tools and fonts
@@ -76,7 +76,7 @@ my-blog/
 npm install
 ```
 
-This installs Tailwind CSS, PostCSS, Autoprefixer, and the default Inter font package (`@fontsource-variable/inter`) into `node_modules/`. Hugo uses PostCSS to build your styles and mounts the font package via `[module.mounts]` in `hugo.toml`.
+This installs Tailwind CSS v4 (`tailwindcss` and `@tailwindcss/cli`) and the default Inter font package (`@fontsource-variable/inter`) into `node_modules/`. Hugo builds your styles with its built-in Tailwind CSS support and mounts the font package via `[module.mounts]` in `hugo.toml`.
 
 ### Using Hugo Modules (optional)
 
@@ -122,10 +122,18 @@ Older guides installed the theme in `themes/enchanted-lowkey`. That folder keeps
 
 You can also remove `type: taxonomies` and `layout: "home"` from `content/categories/_index.md` and `content/tags/_index.md`. They are no longer needed, but they do no harm if you keep them.
 
+#### Tailwind CSS v4
+
+The theme now uses Tailwind CSS v4 through Hugo's built-in `css.TailwindCSS` instead of PostCSS. In an existing site:
+
+1. In `package.json`, replace `tailwindcss`, `postcss`, `postcss-cli` and `autoprefixer` with `"tailwindcss": "^4.3.5"` and `"@tailwindcss/cli": "^4.3.5"`, then run `npm install`.
+2. Copy the `hugo_stats.json` mount, the `[build]` block and the `[security.exec]` block from the example `config/_default/hugo.toml`.
+3. If you copied `tailwind.css` into your site, start again from the theme's new file: the v3 `@tailwind` lines no longer work.
+
 ## Troubleshooting
 
-**`POSTCSS: failed to transform "/css/tailwind.css"`**
-Run `npm install` in the root of your site (the folder with `package.json`), not inside the theme folder.
+**`TAILWINDCSS: failed to transform "/css/tailwind.css"`**
+Run `npm install` in the root of your site (the folder with `package.json`), not inside the theme folder. If the message says `"tailwindcss" is not whitelisted in policy "security.exec.allow"`, copy the `[security.exec]` block from the example `hugo.toml`.
 
 **`Access to this API has been restricted`**
 Hugo runs Node.js in a sandbox that may only read files inside your project. This happens when the theme is a symlink to a folder somewhere else. Keep the theme inside `themes/`, as a submodule or a plain copy.

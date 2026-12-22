@@ -1,8 +1,73 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+
+/* Classes come from the rendered pages (build.buildStats in the site's hugo.toml),
+   so templates in the theme, the site and Markdown content are all covered. */
+@source "hugo_stats.json";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Fonts follow [fonts] in params.toml: head/fonts.html sets --font-sans, --font-heading
+   and --font-mono, so switching typefaces never needs an edit here. "Inter Variable" is
+   only the default when sans is not set; after the chosen font comes the system stack.
+   inline + reference: utilities embed these stacks, and no :root variable is emitted that
+   would point at itself. */
+@theme inline reference {
+  --font-sans: var(--font-sans, "Inter Variable"), -apple-system, BlinkMacSystemFont, "avenir next", avenir, "segoe ui", "helvetica neue", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+  --font-heading: var(--font-heading, var(--font-sans, "Inter Variable")), -apple-system, BlinkMacSystemFont, "avenir next", avenir, "segoe ui", "helvetica neue", helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
+  --font-mono: var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* The v3 values of the colors the theme uses. v4's default palette is OKLCH and renders
+   slightly different shades; delete this block to switch to it. */
+@theme {
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-blue-100: #dbeafe;
+  --color-blue-500: #3b82f6;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+  --color-green-100: #dcfce7;
+  --color-green-500: #22c55e;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+  --color-red-100: #fee2e2;
+  --color-red-500: #ef4444;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-500: #eab308;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: #422006;
+}
 
 @layer base {
+  /* v3 drew borders in gray-200 when no color was given; v4 uses currentColor. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  /* v3 gave buttons a pointer cursor; v4 uses the browser default. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   body {
     @apply bg-white dark:bg-black text-gray-700 dark:text-gray-300 text-lg;
     font-size-adjust: from-font;
@@ -13,11 +78,11 @@
   }
   
   h1 {
-    @apply text-4xl leading-10;
+    @apply text-4xl/10;
   }
   
   h2 {
-    @apply text-3xl leading-10;
+    @apply text-3xl/10;
   }
   
   h3 {
@@ -137,7 +202,7 @@
   /* Content overrides */
   #content {
     /* Long words, URLs and inline code wrap instead of causing horizontal scroll on mobile */
-    @apply leading-normal break-words;
+    @apply leading-normal wrap-break-word;
   }
 
   #content a {
@@ -169,9 +234,8 @@
   }
   
   #content .footnotes {
-    @apply text-sm;
-    /* Footnote paragraphs are inline-block, so break-words is not enough for long URLs */
-    overflow-wrap: anywhere;
+    /* Footnote paragraphs are inline-block, so wrap-break-word is not enough for long URLs */
+    @apply text-sm wrap-anywhere;
   }
   
   #content .footnotes p {

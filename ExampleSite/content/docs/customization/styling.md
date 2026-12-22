@@ -7,15 +7,11 @@ tableOfContents: true
 
 ## How the styles are built
 
-All styles live in one file, `assets/css/tailwind.css`. When Hugo builds the site, it runs that file through Tailwind CSS and PostCSS (the packages `npm install` added) and produces a single small stylesheet that contains only the classes your pages actually use.
+All styles live in one file, `assets/css/tailwind.css`. When Hugo builds the site, it runs that file through Tailwind CSS v4 (Hugo's built-in [`css.TailwindCSS`](https://gohugo.io/functions/css/tailwindcss/) with the `@tailwindcss/cli` package `npm install` added) and produces a single small stylesheet that contains only the classes your pages actually use.
 
-Tailwind looks for class names in:
+Tailwind reads those classes from `hugo_stats.json`, a list of every class on every rendered page that Hugo writes because `[build.buildStats]` is enabled in `hugo.toml`. So a Tailwind class you use in your own template, the theme's templates or a Markdown file is picked up automatically. Keep the `[build]`, `[security.exec]` and `hugo_stats.json` mount settings from the example `hugo.toml`, or the stylesheet is built without them.
 
-- the theme's templates,
-- your own templates in `layouts/`,
-- your content in `content/`.
-
-So a Tailwind class you use in your own template or in a Markdown file is picked up automatically.
+Tailwind v4 has no `tailwind.config.js`: the few settings the theme needs (dark mode, fonts) are at the top of `tailwind.css`.
 
 ## Changing the stylesheet
 
@@ -34,7 +30,7 @@ Once you copy the stylesheet, style changes in future theme versions do not reac
 
 ## Accent color
 
-Links, the active page in the docs sidebar and the "Read more" buttons use Tailwind's `emerald` color. Search your copy of `tailwind.css` for `emerald` and replace it with another [Tailwind color](https://v3.tailwindcss.com/docs/customizing-colors), for example `sky` or `rose`:
+Links, the active page in the docs sidebar and the "Read more" buttons use Tailwind's `emerald` color. Search your copy of `tailwind.css` for `emerald` and replace it with another [Tailwind color](https://tailwindcss.com/docs/colors), for example `sky` or `rose`:
 
 ```css
 #content a {

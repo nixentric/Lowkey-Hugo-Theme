@@ -2,3 +2,4 @@
 .env.build
 node_modules
 public
+hugo_stats.json

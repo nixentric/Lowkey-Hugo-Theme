@@ -4,7 +4,7 @@
     {{- partial "head/index" . -}}
   </head>
 
-  <body class="{{ block "bodyClass" . }}max-w-screen-md{{ end }} mx-auto px-5">
+  <body class="{{ block "bodyClass" . }}max-w-(--breakpoint-md){{ end }} mx-auto px-5">
     <div class="header">
       {{ partial "header/index" . }}
       {{ partial "header/theme-button" . }}
